@@ -22,7 +22,8 @@ public static class ProjectTestData
 }
 
 [Collection("Api")]
-public class ProjectsTests(ApiFactory factory) : IClassFixture<ApiFactory>{
+public class ProjectsTests(ApiFactory factory)
+{
 
     private async Task<GetProjectResponse> MaakProject(string titel)
     {
@@ -30,8 +31,7 @@ public class ProjectsTests(ApiFactory factory) : IClassFixture<ApiFactory>{
         var response = await user.PostAsJsonAsync("projects", ProjectTestData.NieuwProject(titel));
         return (await response.Content.ReadFromJsonAsync<GetProjectResponse>())!;
     }
-    //DE README EN INLEVERFILE
-    //EN CHECK BIJ DE RUBRIC OF HET DAN KLOPT
+
     
 
     [Fact]

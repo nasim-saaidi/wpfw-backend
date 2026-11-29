@@ -24,7 +24,7 @@ var Editor = "Editor";
 
 string[] canEditRoles = [Editor, Admin];
 string[] canCreateRoles = [Editor, Admin];
-string[] canDeleteRoles = [Editor, Admin];
+string[] canDeleteRoles = [Editor];
 
 
 builder.Services.AddAuthorizationBuilder()
@@ -32,7 +32,7 @@ builder.Services.AddAuthorizationBuilder()
 .AddPolicy(Policies.CanCreateItem, policy => policy.RequireRole(canCreateRoles))
 .AddPolicy(Policies.CanDeleteItem, policy => policy.RequireRole(canDeleteRoles));
 
-var policyVersion = string.Join(",", canEditRoles + "|" + string.Join(",", canCreateRoles) + "|" + string.Join(",", canDeleteRoles));
+var policyVersion = string.Join(",", canEditRoles) + "|" + string.Join(",", canCreateRoles) + "|" + string.Join(",", canDeleteRoles);
 
 
 builder.Services.ConfigureApplicationCookie(options =>
@@ -57,9 +57,16 @@ builder.Services.Configure<SecurityStampValidatorOptions>(options =>
 
     if (roleInCookie != roleInDatabase ||
         (policyInCookie != policyVersion))
+        {
+        Console.WriteLine("logged out, because " + policyInCookie + "is in cookie, in policyversion is " + policyVersion);
         context.NewPrincipal = null;
+    } else
+    {
+    Console.WriteLine("success, because " + policyInCookie + "is in cookie, in policyversion is " + policyVersion);
+    }
 
     context.NewPrincipal?.Identities.First().AddClaim(new Claim("policy_version", policyVersion));
+    Console.WriteLine("this >" + policyVersion + " shouldve been added to the claim >" + context.NewPrincipal?.Identities.First());
     return Task.CompletedTask;
 };
 });

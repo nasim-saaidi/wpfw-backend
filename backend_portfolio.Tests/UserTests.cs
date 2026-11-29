@@ -1,9 +1,12 @@
 using System.Net;
 using System.Net.Http.Json;
+using Castle.Components.DictionaryAdapter.Xml;
+using Castle.Core.Configuration;
 using functions.UserManager.LoginUser;
 using functions.UserManager.Me;
 using functions.UserManager.RegisterUser;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Models.user;
 using TestAPI.Tests;
@@ -11,7 +14,7 @@ using TestAPI.Tests;
 namespace backend_portfolio.Tests;
 
 [Collection("Api")]
-public class UserTests(ApiFactory factory) : IClassFixture<ApiFactory>
+public class UserTests(ApiFactory factory)
 {
     [Fact]
     public async Task Register_gebruiker_gast_200()

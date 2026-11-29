@@ -12,7 +12,6 @@ using Microsoft.Extensions.Configuration;
 
 
 
-//schrijf onderbouwing
 
 namespace TestAPI.Tests;
 
@@ -37,7 +36,6 @@ public class ApiFactory : WebApplicationFactory<Program>
         db.Database.EnsureDeleted();
         db.Database.Migrate();
         data.DbSeeder.DbSeeder.SeedAsync(host.Services).GetAwaiter().GetResult();
-
 
         return host;
     }
