@@ -22,7 +22,7 @@ public class ApiFactory : WebApplicationFactory<Program>
     {
         builder.UseEnvironment("Testing");
         builder.ConfigureAppConfiguration((context, config) =>
-{      
+{  
         config.AddUserSecrets<Program>();
 });
     }

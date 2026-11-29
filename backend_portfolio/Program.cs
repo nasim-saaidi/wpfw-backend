@@ -10,9 +10,6 @@ using System.Security.Claims;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-
 
 
 builder.Services.AddOpenApi();
@@ -35,12 +32,22 @@ builder.Services.AddAuthorizationBuilder()
 .AddPolicy(Policies.CanCreateItem, policy => policy.RequireRole(canCreateRoles))
 .AddPolicy(Policies.CanDeleteItem, policy => policy.RequireRole(canDeleteRoles));
 
-var policyVersion = string.Join(",", canEditRoles) + "|" + string.Join(",", canCreateRoles) + "|" + string.Join(",", canDeleteRoles);
+var policyVersion = string.Join(",", canEditRoles + "|" + string.Join(",", canCreateRoles) + "|" + string.Join(",", canDeleteRoles));
 
+
+builder.Services.ConfigureApplicationCookie(options =>
+{
+    options.Events.OnSigningIn = context =>
+    {
+        context.Principal?.Identities.First().AddClaim(new Claim("policy_version", policyVersion));
+        return Task.CompletedTask;
+    };
+});
 
 builder.Services.Configure<SecurityStampValidatorOptions>(options =>
 {
     options.ValidationInterval = TimeSpan.Zero;
+
 
     options.OnRefreshingPrincipal = context =>
 {
@@ -49,14 +56,15 @@ builder.Services.Configure<SecurityStampValidatorOptions>(options =>
     var policyInCookie = context.CurrentPrincipal?.FindFirstValue("policy_version");
 
     if (roleInCookie != roleInDatabase ||
-        (policyInCookie is not null && policyInCookie != policyVersion))
+        (policyInCookie != policyVersion))
         context.NewPrincipal = null;
 
     context.NewPrincipal?.Identities.First().AddClaim(new Claim("policy_version", policyVersion));
-
     return Task.CompletedTask;
 };
 });
+
+
 
 builder.Configuration.AddUserSecrets<Program>(optional: true);
 
@@ -73,11 +81,14 @@ var app = builder.Build();
 
 app.UseHttpsRedirection();
 app.UseAuthentication();
+
 app.UseAuthorization();
- await DbSeeder.SeedAsync(app.Services);
+if (!app.Environment.IsEnvironment("Testing"))
+{
+    await DbSeeder.SeedAsync(app.Services);
+}
+    
 
-
-// Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();

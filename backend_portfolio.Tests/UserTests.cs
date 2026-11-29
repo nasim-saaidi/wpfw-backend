@@ -170,4 +170,11 @@ public async Task Rolwijziging_logt_gebruiker_uit_401()
     Assert.Equal(HttpStatusCode.Unauthorized, naWijziging.StatusCode);
 }
 
+public async Task policywijziging_logt_gebruiker_uit_401()
+    {
+        //arrange
+        var client = await factory.MaakClientAsync("Editor");
+        
+    }
+
 }

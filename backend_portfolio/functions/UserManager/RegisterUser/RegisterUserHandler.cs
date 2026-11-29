@@ -26,11 +26,7 @@ public static class RegisterUserHandler
         return TypedResults.Ok(new RegisterUserResponse(user.Id, user.Email)
         );
 
-        // var response = new RegisterUserResponse(user.Id, user.Email);
-        // return TypedResults.CreatedAtRoute(
-        //     response,
-        //     routeName: "GetUser",
-        //     routeValues: new { id = user.Id });
+
 
     }
 }
