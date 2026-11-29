@@ -3227,19 +3227,19 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\Gebruiker\\.nuget\\packages\\": {}
+    "C:\\Users\\nasim\\.nuget\\packages\\": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\Gebruiker\\coderen\\wpfw-backend\\backend_portfolio.Tests\\backend_portfolio.Tests.csproj",
+      "projectUniqueName": "C:\\Users\\nasim\\OneDrive\\Documenten\\hbo_jaar_2_coderen\\wpfw-backend\\backend_portfolio.tests\\backend_portfolio.Tests.csproj",
       "projectName": "backend_portfolio.Tests",
-      "projectPath": "C:\\Users\\Gebruiker\\coderen\\wpfw-backend\\backend_portfolio.Tests\\backend_portfolio.Tests.csproj",
-      "packagesPath": "C:\\Users\\Gebruiker\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\Gebruiker\\coderen\\wpfw-backend\\backend_portfolio.Tests\\obj\\",
+      "projectPath": "C:\\Users\\nasim\\OneDrive\\Documenten\\hbo_jaar_2_coderen\\wpfw-backend\\backend_portfolio.tests\\backend_portfolio.Tests.csproj",
+      "packagesPath": "C:\\Users\\nasim\\.nuget\\packages\\",
+      "outputPath": "C:\\Users\\nasim\\OneDrive\\Documenten\\hbo_jaar_2_coderen\\wpfw-backend\\backend_portfolio.tests\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "C:\\Users\\Gebruiker\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        "C:\\Users\\nasim\\AppData\\Roaming\\NuGet\\NuGet.Config"
       ],
       "originalTargetFrameworks": [
         "net10.0"
@@ -3252,8 +3252,8 @@
           "framework": "net10.0",
           "targetAlias": "net10.0",
           "projectReferences": {
-            "C:\\Users\\Gebruiker\\coderen\\wpfw-backend\\backend_portfolio\\backend_portfolio.csproj": {
-              "projectPath": "C:\\Users\\Gebruiker\\coderen\\wpfw-backend\\backend_portfolio\\backend_portfolio.csproj"
+            "C:\\Users\\nasim\\OneDrive\\Documenten\\hbo_jaar_2_coderen\\wpfw-backend\\backend_portfolio\\backend_portfolio.csproj": {
+              "projectPath": "C:\\Users\\nasim\\OneDrive\\Documenten\\hbo_jaar_2_coderen\\wpfw-backend\\backend_portfolio\\backend_portfolio.csproj"
             }
           }
         }
