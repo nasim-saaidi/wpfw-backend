@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import ProjectCard from "../components/ProjectCard.jsx";
-import ProjectForm from "../components/ProjectForm.jsx";
 import { useAuth } from "../auth/AuthContext.jsx";
 import { getProjects, createProject, updateProject, deleteProject } from "../api/projects.js";
+import { useNavigate } from "react-router";
 
 export default function ProjectsPage() {
     const { canEdit } = useAuth();
@@ -12,6 +12,8 @@ export default function ProjectsPage() {
     const [message, setMessage] = useState("");
     const [editing, setEditing] = useState(undefined);
     const [busy, setBusy] = useState(false);
+    const navigate = useNavigate();
+
 
     async function loadProjects(signal) {
         const data = await getProjects(signal);
@@ -20,7 +22,7 @@ export default function ProjectsPage() {
         }
         setProjects(data);
         if (data.length > 0) {
-            
+
             setStatus("success")
         } else {
             setStatus("empty")
@@ -87,68 +89,59 @@ export default function ProjectsPage() {
             <h1 className="mb-4 text-4xl font-black tracking-tight text-white sm:text-5xl">Projecten om te ontdekken</h1>
             <p className="text-lg leading-relaxed text-slate-400">Kies een project en bekijk de details.</p>
         </div>
-        { message && <p role="status" className="success">{message}</p> }
-        { error && <p role="alert">{error}</p> }
+        {message && <p role="status" className="success">{message}</p>}
+        {error && <p role="alert">{error}</p>}
 
         {
-        canEdit && (
-            <>
-                <button
-                    className="btn-primary"
-                    onClick={() => setEditing(null)}
-                    disabled={busy}
-                >
-                    Nieuwe Project
-                </button>
+            canEdit && (
+                <>
+                    <button
+                        className="btn-primary"
+                        onClick={() => navigate("/projects/new")}
+                        disabled={busy}
+                    >
+                        Nieuwe Project
+                    </button>
 
 
-                {
-                    editing !== undefined && (
-                        <ProjectForm
-                            project={editing}
-                            onSave={saveProject}
-                            onCancel={() => setEditing(undefined)}
-                            busy={busy}
-                        />
-                    )
-                }
-            </>
-        )
-    }
+                </>
+            )
+        }
 
-    { status === "loading" && <p role="status">Projecten laden…</p> }
-    { status === "error" && <p>De lijst is niet beschikbaar.</p> }
-    { status === "empty" && <p>Er zijn nog geen projecten.</p> }
+        {status === "loading" && <p role="status">Projecten laden…</p>}
+        {status === "error" && <p>De lijst is niet beschikbaar.</p>}
+        {status === "empty" && <p>Er zijn nog geen projecten.</p>}
 
-    {
-        status === "success" && (
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                {projects.map((project) => (
-                    <div key={project.id} className="grid content-start gap-2">
-                        <ProjectCard project={project} />
-                        {canEdit && (
-                            <div className="actions">
-                                <button
-                                    className="btn-secondary"
-                                    onClick={() => setEditing(project)}
-                                    disabled={busy}>
-                                    wijzigen
-                                </button>
-                                <button
-                                    className="btn-secondary"
-                                    onClick={() => removeProject(project)}
-                                    disabled={busy}
-                                >
-                                    Verwijderen
-                                </button>
-                            </div>
-                        )}
+        {
+            status === "success" && (
+                <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                    {projects.map((project) => (
+                        <div key={project.id} className="grid content-start gap-2">
+                            <ProjectCard project={project} />
+                            {canEdit && (
+                                <div className="actions">
+                                    <button
+                                        className="btn-secondary"
+                                        onClick={() => navigate(`/projects/${project.id}/edit`)}
+                                        disabled={busy}
+                                    >
+                                        wijzigen
+                                    </button>
+                                    <button
+                                        className="btn-secondary"
+                                        onClick={() => removeProject(project)}
+                                        disabled={busy}
+                                    >
+                                        Verwijderen
+                                    </button>
+                                </div>
+                            )}
 
-                    </div>
-                ))}
-            </div>
-        )
-    }
+                        </div>
+                    ))}
+                </div>
+            )
+        }
     </section >
     );
 }

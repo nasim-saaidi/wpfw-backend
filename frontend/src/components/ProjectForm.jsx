@@ -1,120 +1,119 @@
 import { useEffect, useState } from "react";
 
 export default function ProjectForm({ project, onSave, onCancel, busy }) {
-    const [Title, setTitle] = useState("");
-    const [Description, setDescription] = useState("");
-    const [Category, setCategory] = useState("");
-    const [Date, setDate] = useState("");
-    const [Repo_link, setRepo_link] = useState("");
-    const [Img_alt, setImg_alt] = useState("");
-    const [Img_src, setImg_src] = useState("");
+    const [title, settitle] = useState("");
+    const [description, setdescription] = useState("");
+    const [category, setcategory] = useState("");
+    const [date, setdate] = useState("");
+    const [repo_link, setrepo_link] = useState("");
+    const [img_alt, setimg_alt] = useState("");
+    const [img_src, setimg_src] = useState("");
     const [error, setError] = useState("");
 
     useEffect(() => {
-        setTitle(project?.Title ?? "");
-        setDescription(project?.Description ?? "");
-        setCategory(project?.Category ?? "");
-        setDate(project?.Date ?? "");
-        setRepo_link(project?.Repo_link ?? "");
-        setImg_alt(project?.Img_alt ?? "");
-        setImg_src(project?.Img_src ?? "");
+        settitle(project?.title ?? "");
+        setdescription(project?.description ?? "");
+        setcategory(project?.category ?? "");
+        setdate(project?.date ?? "");
+        setrepo_link(project?.repo_link ?? "");
+        setimg_alt(project?.img_alt ?? "");
+        setimg_src(project?.img_src ?? "");
         setError("");
     }, [project]);
 
     async function submit(event) {
         event.preventDefault();
-        if (Title.trim().length < 2) {
+        if (title.trim().length < 2) {
             setError("Titel moet tenminste 2 tekens hebben");
             return;
         }
-        if (Description.trim().length < 20) {
+        if (description.trim().length < 20) {
             setError("Beschrijving moet tenminste 20 letters hebben");
             return
         }
 
 
-        if (
-        Date.getYear < 1888 ||
-        Date.getYear > 2100)   
-        {
-        setError("Vul een geldige datum in.");
-        return;
+        const year = Number(date.split("-")[0]);
+
+        if (!date || year < 1888 || year > 2100) {
+            setError("Vul een geldige datum in.");
+            return;
         }
 
 
         setError("");
-        await onSave({ Title: Title.trim(), Description: Description.trim(), Date: Date, Category: Category, Repo_link: Repo_link, Img_alt: Img_alt, Img_src: Img_src });
+        await onSave({ title: title.trim(), description: description.trim(), date: date, category: category, repo_link: repo_link, img_alt: img_alt, img_src: img_src });
     }
 
 
     return <form onSubmit={submit} className="form-card">
         <h3>{project ? "Project wijzigen" : "Project toevoegen"}</h3>
 
-        <label htmlFor="Title">Titel</label>
+        <label htmlFor="title">Titel</label>
         <input
-            id="Title"
-            value={Title}
-            onChange={e => setTitle(e.target.value)}
+            id="title"
+            value={title}
+            onChange={e => settitle(e.target.value)}
             minLength="2"
             maxLength="150"
             required
             disabled={busy}
         />
 
-        <label htmlFor="Description">Beschrijving</label>
-        <textarea
-            id="Description"
-            value={Description}
-            onChange={e => setDescription(e.target.value)}
+        <label htmlFor="description">Beschrijving</label>
+        <input
+            id="description"
+            value={description}
+            onChange={e => setdescription(e.target.value)}
             minLength="20"
             required
             disabled={busy}
         />
 
-        <label htmlFor="Category">Categorie</label>
+        <label htmlFor="category">Categorie</label>
         <input
-            id="Category"
-            value={Category}
-            onChange={e => setCategory(e.target.value)}
+            id="category"
+            value={category}
+            onChange={e => setcategory(e.target.value)}
             required
             disabled={busy}
         />
 
-        <label htmlFor="Date">Datum</label>
+        <label htmlFor="date">Datum</label>
         <input
-            id="Date"
-            type="Date"
-            value={Date}
-            onChange={e => setDate(e.target.value)}
+            id="date"
+            type="date"
+            value={date}
+            onChange={e => setdate(e.target.value)}
             min="1888-01-01"
             max="2100-12-31"
             required
             disabled={busy}
         />
 
-        <label htmlFor="Repo_link">Repository link</label>
+        <label htmlFor="repo_link">Repository link</label>
         <input
-            id="Repo_link"
+            id="repo_link"
             type="url"
-            value={Repo_link}
-            onChange={e => setRepo_link(e.target.value)}
+            value={repo_link}
+            onChange={e => setrepo_link(e.target.value)}
             disabled={busy}
         />
 
-        <label htmlFor="Img_alt">Afbeelding alt-tekst</label>
+        <label htmlFor="img_alt">Afbeelding alt-tekst</label>
         <input
-            id="Img_alt"
-            value={Img_alt}
-            onChange={e => setImg_alt(e.target.value)}
+            id="img_alt"
+            value={img_alt}
+            onChange={e => setimg_alt(e.target.value)}
             disabled={busy}
         />
 
-        <label htmlFor="Img_src">Afbeelding URL</label>
+        <label htmlFor="img_src">Afbeelding URL</label>
         <input
-            id="Img_src"
+            id="img_src"
             type="url"
-            value={Img_src}
-            onChange={e => setImg_src(e.target.value)}
+            value={img_src}
+            onChange={e => setimg_src(e.target.value)}
             disabled={busy}
         />
 
