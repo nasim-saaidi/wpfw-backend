@@ -8,23 +8,23 @@ export default function ProjectFormPage() {
     const navigate = useNavigate();
     const { id } = useParams();
     const [project, setProject] = useState(undefined);
-    const [error, setError] = useState("");  
+    const [error, setError] = useState("");
     const [busy, setBusy] = useState(false)
-    
+
 
     useEffect(() => {
 
         async function loadProject() {
-            if(!id) return;
+            if (!id) return;
             try {
                 const project = await getProject(id);
                 setProject(project);
-                
-            } catch(error) {
-                setError("Project niet gevonden id = " + id);
-            }finally {
-        setBusy(false);
-    }
+
+            } catch (error) {
+                setError("Project niet gevonden");
+            } finally {
+                setBusy(false);
+            }
         }
         loadProject();
     }, [id]);
@@ -32,37 +32,37 @@ export default function ProjectFormPage() {
     async function saveProject(projdata) {
         setBusy(true);
         try {
-            if(id) {
+            if (id) {
                 await updateProject(id, projdata)
             } else {
                 await createProject(projdata);
             }
             navigate("/projects")
-        } catch(error) {
+        } catch (error) {
             setError(error.message)
         } finally {
-        setBusy(false);
+            setBusy(false);
+        }
     }
-    } 
 
 
     return (
-        
+
         <section>
-                {error && <p role="alert">{error}</p>}
+            {error && <p role="alert">{error}</p>}
 
             <h1>{id ? "Project wijzigen" : "Nieuw project"}</h1>
 
-            {id && !project && !error ? (<p>Project laden...</p>) 
-            :  (!error && (
-            <ProjectForm
-                project={project}
-                onSave={saveProject}
-                onCancel={() => navigate("/projects")}
-                 busy={busy}
-            /> ))
+            {id && !project && !error ? (<p>Project laden...</p>)
+                : (!error && (
+                    <ProjectForm
+                        project={project}
+                        onSave={saveProject}
+                        onCancel={() => navigate("/projects")}
+                        busy={busy}
+                    />))
             }
-            
+
         </section>
     );
 }

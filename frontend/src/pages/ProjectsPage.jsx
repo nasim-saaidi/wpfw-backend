@@ -3,6 +3,8 @@ import ProjectCard from "../components/ProjectCard.jsx";
 import { useAuth } from "../auth/AuthContext.jsx";
 import { getProjects, createProject, updateProject, deleteProject } from "../api/projects.js";
 import { useNavigate } from "react-router";
+import { useLocation } from "react-router";
+
 
 export default function ProjectsPage() {
     const { canEdit } = useAuth();
@@ -13,6 +15,8 @@ export default function ProjectsPage() {
     const [editing, setEditing] = useState(undefined);
     const [busy, setBusy] = useState(false);
     const navigate = useNavigate();
+    
+    
 
 
     async function loadProjects(signal) {
@@ -89,9 +93,8 @@ export default function ProjectsPage() {
             <h1 className="mb-4 text-4xl font-black tracking-tight text-white sm:text-5xl">Projecten om te ontdekken</h1>
             <p className="text-lg leading-relaxed text-slate-400">Kies een project en bekijk de details.</p>
         </div>
-        {message && <p role="status" className="success">{message}</p>}
-        {error && <p role="alert">{error}</p>}
 
+        {error && <p role="alert">{error}</p>}
         {
             canEdit && (
                 <>

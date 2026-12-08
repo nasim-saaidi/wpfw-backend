@@ -4,10 +4,10 @@ import { register } from "../api/auth.js";
 
 export default function RegisterPage() {
       const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [error, setError] = useState("");
-  const [busy, setBusy] = useState(false);
-  const navigate = useNavigate();
+      const [password, setPassword] = useState("");
+      const [error, setError] = useState("");
+      const [busy, setBusy] = useState(false);
+      const navigate = useNavigate();
 
   async function submit(event) {
     event.preventDefault();

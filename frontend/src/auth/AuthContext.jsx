@@ -27,6 +27,7 @@ export function AuthProvider({ children }) {
     useEffect(() => {
         refreshUser();
     }, []);
+    
     async function login(credentials) {
         await authApi.login(credentials);
         await refreshUser();

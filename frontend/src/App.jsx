@@ -5,6 +5,7 @@ import RegisterPage from "./pages/RegisterPage.jsx";
 import ProjectsPage from "./pages/ProjectsPage.jsx";
 import ProjectPage from "./pages/ProjectPage.jsx";
 import ProjectFormPage from "./pages/ProjectFormPage.jsx";
+import ProtectedRoute from "./components/ProtectedRoute.jsx";
 
 
 function Layout() {
@@ -42,8 +43,10 @@ function Layout() {
           <Route path="/projects/:projectId" element={<ProjectPage />} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
-            <Route path="/projects/new" element={<ProjectFormPage />} />
-            <Route path="/projects/:id/edit" element={<ProjectFormPage />} />
+               <Route element={<ProtectedRoute allowedRoles={["Editor", "Admin"]} />}>
+                  <Route path="/projects/new" element={<ProjectFormPage />} />
+                  <Route path="/projects/:id/edit" element={<ProjectFormPage />} />
+                </Route>
           <Route path="*" element={<p>Pagina niet gevonden.</p>} />
         </Routes>
       </main>

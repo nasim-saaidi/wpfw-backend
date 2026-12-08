@@ -2,6 +2,8 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { useAuth } from "../auth/AuthContext.jsx";
 
+
+
 export default function LoginPage() {
       const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -9,6 +11,8 @@ export default function LoginPage() {
   const [busy, setBusy] = useState(false);
   const { login } = useAuth();
   const navigate = useNavigate();
+
+
 
   async function submit(event) {
     event.preventDefault();
