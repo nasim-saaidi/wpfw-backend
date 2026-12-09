@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router";
-import { getProject } from "../api/projects.js";
+import { getProject } from "../../api/projects.js";
 
 export default function ProjectPage() {
     const{ projectId} = useParams();

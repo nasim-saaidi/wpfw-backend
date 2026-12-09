@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router";
+import { Link, useNavigate, useLocation } from "react-router";
 import { useAuth } from "../auth/AuthContext.jsx";
+
 
 
 
@@ -13,14 +14,14 @@ export default function LoginPage() {
   const navigate = useNavigate();
 
 
-
   async function submit(event) {
     event.preventDefault();
     setBusy(true);
     setError("");
     try {
         await login({email, password});
-        navigate("/projects");
+        const target = sessionStorage.getItem("lastSection") ?? "/projects";
+        navigate(target);
     } catch(error) {
         setError(error.message);
     } finally {

@@ -1,12 +1,12 @@
 import { useNavigate, useParams } from "react-router";
 import { useEffect, useState } from "react";
-import { getProject, deleteProject } from "../api/projects.js";
+import { getBlog, deleteBlog } from "../../api/blogs.js";
 
 
 
-export default function ProjectDeletePage() {
+export default function BlogDeletePage() {
     const { id } = useParams();
-    const [project, setProject] = useState(undefined);
+    const [blog, setBlog] = useState(undefined);
     const [error, setError] = useState("");
     const [busy, setBusy] = useState(false);
     const navigate = useNavigate();
@@ -15,32 +15,32 @@ export default function ProjectDeletePage() {
     useEffect(() => {
         let cancelled = false;
 
-        async function loadProject() {
+        async function loadBlog() {
 
 
             try {
-                const data = await getProject(id);
+                const data = await getBlog(id);
 
-                await removeProject(data);
+                await removeBlog(data);
 
             } catch (error) {
-                setError("Project niet gevonden");
+                setError("Blog niet gevonden");
             }
 
         };
 
-        loadProject();
+        loadBlog();
 
 
 
     }, [id]);
 
-    async function removeProject(project) {
+    async function removeBlog(blog) {
 
 
         try {
-            await deleteProject(project.id);
-            navigate("/projects", { state: { message: "Project verwijderd." } });
+            await deleteBlog(blog.id);
+            navigate("/blogs", { state: { message: "Blog verwijderd." } });
         } catch (error) {
             setError(error.message);
         }

@@ -1,6 +1,6 @@
 import { useNavigate, useParams } from "react-router";
-import ProjectForm from "../components/ProjectForm.jsx";
-import { getProject, createProject, updateProject } from "../api/projects.js";
+import ProjectForm from "../../components/Project/ProjectForm.jsx";
+import { getProject, createProject, updateProject } from "../../api/projects.js";
 import { useEffect, useState } from "react";
 
 
