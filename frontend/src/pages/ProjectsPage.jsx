@@ -15,6 +15,8 @@ export default function ProjectsPage() {
     const [editing, setEditing] = useState(undefined);
     const [busy, setBusy] = useState(false);
     const navigate = useNavigate();
+    const location = useLocation();
+    const [outermessage, setouterMessage] = useState(location.state?.message ?? "");
     
     
 
@@ -34,6 +36,7 @@ export default function ProjectsPage() {
     }
 
     useEffect(() => {
+        navigate("/projects", { replace: true, state: null });
         const controller = new AbortController();
         loadProjects(controller.signal).catch((error) => {
             if (error.name !== "AbortError") {
@@ -69,30 +72,16 @@ export default function ProjectsPage() {
         }
     }
 
-    async function removeProject(project) {
-        if (!window.confirm(`Project "${project.title}" verwijderen?`)) {
-            return;
-        }
-        setBusy(true);
-        setError("");
-        setMessage("");
-        try {
-            await deleteProject(project.id);
-            await loadProjects();
-            setMessage("Project verwijderd.");
-        } catch (error) {
-            setError(error.message);
-        } finally {
-            setBusy(false);
-        }
-    }
+
 
     return (<section aria-label="Projects" >
         <div className="mb-10 max-w-2x1">
-            <p className="mb-3 text-sm font-bold uppercase tracking-[0.25em] text-green-400">De collectie</p>
-            <h1 className="mb-4 text-4xl font-black tracking-tight text-white sm:text-5xl">Projecten om te ontdekken</h1>
+            <p className="mb-3 text-sm font-bold uppercase tracking-[0.25em] text-green-400">Mijn projectencollectie</p>
+            <h1 className="mb-4 text-4xl font-black tracking-tight text-white sm:text-5xl">Hier zie je al mijn projecten die ik gemaakt heb</h1>
             <p className="text-lg leading-relaxed text-slate-400">Kies een project en bekijk de details.</p>
         </div>
+        
+{outermessage && <p role="status">{outermessage}</p>}
 
         {error && <p role="alert">{error}</p>}
         {
@@ -113,6 +102,7 @@ export default function ProjectsPage() {
 
         {status === "loading" && <p role="status">Projecten laden…</p>}
         {status === "error" && <p>De lijst is niet beschikbaar.</p>}
+        
         {status === "empty" && <p>Er zijn nog geen projecten.</p>}
 
         {
@@ -125,6 +115,8 @@ export default function ProjectsPage() {
                                 <div className="actions">
                                     <button
                                         className="btn-secondary"
+
+                                        
                                         onClick={() => navigate(`/projects/${project.id}/edit`)}
                                         disabled={busy}
                                     >
@@ -132,8 +124,16 @@ export default function ProjectsPage() {
                                     </button>
                                     <button
                                         className="btn-secondary"
-                                        onClick={() => removeProject(project)}
+                                        onClick={ () => {
+                                            if (window.confirm(`Project "${project.title}" verwijderen?`)) {
+                                            navigate(`/projects/${project.id}/delete`);
+                                            } else {
+                                               navigate("/projects")
+                                            }
+                                            }
+                                        }
                                         disabled={busy}
+                                        
                                     >
                                         Verwijderen
                                     </button>

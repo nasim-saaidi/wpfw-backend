@@ -31,6 +31,7 @@ export default function ProjectForm({ project, onSave, onCancel, busy }) {
             setError("Beschrijving moet tenminste 20 letters hebben");
             return
         }
+    
 
 
         const year = Number(date.split("-")[0]);
@@ -49,7 +50,7 @@ export default function ProjectForm({ project, onSave, onCancel, busy }) {
     return <form onSubmit={submit} className="form-card">
         <h3>{project ? "Project wijzigen" : "Project toevoegen"}</h3>
 
-        <label htmlFor="title">Titel</label>
+        <label htmlFor="title">Titel *</label>
         <input
             id="title"
             value={title}
@@ -60,7 +61,7 @@ export default function ProjectForm({ project, onSave, onCancel, busy }) {
             disabled={busy}
         />
 
-        <label htmlFor="description">Beschrijving</label>
+        <label htmlFor="description">Beschrijving *</label>
         <input
             id="description"
             value={description}
@@ -70,7 +71,7 @@ export default function ProjectForm({ project, onSave, onCancel, busy }) {
             disabled={busy}
         />
 
-        <label htmlFor="category">Categorie</label>
+        <label htmlFor="category">Categorie *</label>
         <input
             id="category"
             value={category}
@@ -79,7 +80,7 @@ export default function ProjectForm({ project, onSave, onCancel, busy }) {
             disabled={busy}
         />
 
-        <label htmlFor="date">Datum</label>
+        <label htmlFor="date">Datum *</label>
         <input
             id="date"
             type="date"
@@ -91,28 +92,31 @@ export default function ProjectForm({ project, onSave, onCancel, busy }) {
             disabled={busy}
         />
 
-        <label htmlFor="repo_link">Repository link</label>
+        <label htmlFor="repo_link">Repository link *</label>
         <input
             id="repo_link"
             type="url"
             value={repo_link}
+            required
             onChange={e => setrepo_link(e.target.value)}
             disabled={busy}
         />
 
-        <label htmlFor="img_alt">Afbeelding alt-tekst</label>
+        <label htmlFor="img_alt">Afbeelding alt-tekst *</label>
         <input
             id="img_alt"
             value={img_alt}
+            required
             onChange={e => setimg_alt(e.target.value)}
             disabled={busy}
         />
 
-        <label htmlFor="img_src">Afbeelding URL</label>
+        <label htmlFor="img_src">Afbeelding URL *</label>
         <input
             id="img_src"
             type="url"
             value={img_src}
+            required
             onChange={e => setimg_src(e.target.value)}
             disabled={busy}
         />

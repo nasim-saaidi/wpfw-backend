@@ -54,13 +54,13 @@ export default function ProjectFormPage() {
             <h1>{id ? "Project wijzigen" : "Nieuw project"}</h1>
 
             {id && !project && !error ? (<p>Project laden...</p>)
-                : (!error && (
+                : (
                     <ProjectForm
                         project={project}
                         onSave={saveProject}
                         onCancel={() => navigate("/projects")}
                         busy={busy}
-                    />))
+                    />)
             }
 
         </section>
