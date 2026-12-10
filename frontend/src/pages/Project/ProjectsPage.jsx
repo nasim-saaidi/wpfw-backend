@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import ProjectCard from "../../components/Project/ProjectCard.jsx";
 import { useAuth } from "../../auth/AuthContext.jsx";
-import { getProjects, createProject, updateProject, deleteProject } from "../../api/projects.js";
+import { getProjects } from "../../api/projects.js";
 import { useNavigate } from "react-router";
 import { useLocation } from "react-router";
 
@@ -10,13 +10,13 @@ export default function ProjectsPage() {
     const { canEdit } = useAuth();
     const [projects, setProjects] = useState([]);
     const [status, setStatus] = useState("loading");
-    const [error, setError] = useState("");
-    const [message, setMessage] = useState("");
-    const [editing, setEditing] = useState(undefined);
-    const [busy, setBusy] = useState(false);
+    const [busy, setBusy] = useState("");
     const navigate = useNavigate();
     const location = useLocation();
-    const [outermessage, setouterMessage] = useState(location.state?.message ?? "");
+     const [error, setError] = useState(
+    location.state?.error ?? "");
+        const [outermessage] = useState(location.state?.message ?? "");
+
     
     
 
@@ -50,29 +50,6 @@ export default function ProjectsPage() {
     }, []);
 
 
-    async function saveProject(project) {
-        setBusy(true);
-        setError("");
-        setMessage("");
-        try {
-            if (editing) {
-                await updateProject(editing.id, project);
-            } else {
-                console.log("createproject is aangroepen")
-                await createProject(project);
-            }
-
-            setEditing(undefined);
-            await loadProjects();
-            setMessage("Project opgeslagen");
-        } catch (error) {
-            setError(error.message);
-        } finally {
-            setBusy(false);
-        }
-    }
-
-
 
     return (<section aria-label="Projects" >
         <div className="mb-10 max-w-2x1">
@@ -81,7 +58,7 @@ export default function ProjectsPage() {
             <p className="text-lg leading-relaxed text-slate-400">Kies een project en bekijk de details.</p>
         </div>
         
-{outermessage && <p role="status">{outermessage}</p>}
+        {outermessage && <p role="status">{outermessage}</p>}
 
         {error && <p role="alert">{error}</p>}
         {
@@ -102,7 +79,6 @@ export default function ProjectsPage() {
 
         {status === "loading" && <p role="status">Projecten laden…</p>}
         {status === "error" && <p>De lijst is niet beschikbaar.</p>}
-        
         {status === "empty" && <p>Er zijn nog geen projecten.</p>}
 
         {
@@ -125,11 +101,9 @@ export default function ProjectsPage() {
                                     <button
                                         className="btn-secondary"
                                         onClick={ () => {
-                                            if (window.confirm(`Project "${project.title}" verwijderen?`)) {
+
                                             navigate(`/projects/${project.id}/delete`);
-                                            } else {
-                                               navigate("/projects")
-                                            }
+                            
                                             }
                                         }
                                         disabled={busy}

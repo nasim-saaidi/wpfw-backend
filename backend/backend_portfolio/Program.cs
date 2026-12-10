@@ -37,6 +37,10 @@ var policyVersion = string.Join(",", canEditRoles) + "|" + string.Join(",", canC
 
 builder.Services.ConfigureApplicationCookie(options =>
 {
+
+    options.ExpireTimeSpan = TimeSpan.FromHours(2);
+    options.SlidingExpiration = true;
+    
     options.Events.OnSigningIn = context =>
     {
         context.Principal?.Identities.First().AddClaim(new Claim("policy_version", policyVersion));

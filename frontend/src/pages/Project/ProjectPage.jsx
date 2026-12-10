@@ -32,7 +32,7 @@ export default function ProjectPage() {
         return <p role="status">Project laden...</p>
     }
     if(status === "error") {
-        return <p role="alert">Ophalen mislukt</p>;
+        return <p role="alert">Project ophalen mislukt</p>;
     }
     if(status === "notfound") {
         return <p>Project niet gevonden.</p>

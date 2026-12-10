@@ -32,7 +32,8 @@ export async function apiRequest(path, { body, ...options } = {}) {
             401: "Niet ingelogd.",
             403: "Onvoldoende rechten.",
             404: "Niet gevonden.",
-            409: "Dit bestaat al."
+            409: "Dit bestaat al.",
+            502: "Geen verbinding met de server"
         };
         const message = details.message ?? messages[result.status] ?? `HTTP ${result.status}`;
         throw new ApiError(message, result.status, details.errors);

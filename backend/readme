@@ -228,3 +228,58 @@ in totaal heb ik 59 tests gemaakt
 
 Met deze tests controleer ik zowel de succesvolle werking van de API als de afhandeling van foutscenario's, authenticatie en autorisatie. 
 Daarnaast controleer ik bij schrijfverzoeken of de wijzigingen daadwerkelijk in de database zijn verwerkt.
+
+
+OPDRACHT 5:
+
+volg de stappen uit opdracht 3 en 4 om de gebruikers 
+en testen zelf op te zetten
+
+voer deze commando's uit om de frontend en backend op te starten:
+
+
+cd backend
+dotnet restore
+dotnet run
+
+maak een nieuwe terminal aan
+
+cd frontend
+npm install
+npm ci
+npm run dev
+
+
+
+
+de backend start met dotnet run, als alle commando's 
+uit vorige opdracht uitgevoerd zijn, heb je 2 databases(1 normaal en 1 test)
+en alle benodigde gebruikers
+
+de frontend start je met npm build
+dit communiceert met de backend door requests op te sturen naar de endpoints
+je kan inloggen met de gemaakte gebruikers in de react, en gebaseerd op rol krijg je schrijfrechten of niet
+
+
+
+uitkomst dotnet test:
+
+[xUnit.net 00:00:13.82]   Finished:    backend_portfolio.Tests
+  backend_portfolio.Tests test net10.0 succeeded (14,4s)
+
+Test summary: total: 60; failed: 0; succeeded: 60; skipped: 0; duration: 14,4s
+Build succeeded with 12 warning(s) in 18,9s
+
+
+npm run build uitkomst:
+
+vite v8.4.1 building client environment for production...
+✓ 113 modules transformed.
+computing gzip size...
+dist/index.html                   0.36 kB │ gzip:  0.26 kB
+dist/assets/index-CD2VCOlR.css   19.70 kB │ gzip:  4.52 kB
+dist/assets/index-jw4sPg3l.js   281.40 kB │ gzip: 86.69 kB
+
+✓ built in 163ms
+
+

@@ -62,7 +62,7 @@ function Layout() {
               Alle projecten
             </Link>
             {authStatus === "ready" && (user ? <>
-              <span className="break-all text-sm text-slate-300">{user.email} · {user.roles.join(", ")}</span>
+              <span className="break-all text-sm text-slate-300">{user.name} · {user.roles.join(", ")}</span>
               <button className="btn-secondary" onClick={logout}>Uitloggen</button>
             </> : <>
               <Link className="btn-secondary" to="/login">Inloggen</Link>

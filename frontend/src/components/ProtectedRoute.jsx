@@ -1,4 +1,4 @@
-import { Navigate, Outlet } from "react-router";
+import { Outlet, Navigate } from "react-router";
 import { useAuth } from "../auth/AuthContext.jsx";
 
 export default function ProtectedRoute({ allowedRoles }) {
@@ -9,7 +9,16 @@ export default function ProtectedRoute({ allowedRoles }) {
     }
 
     if (!user) {
-        return <Navigate to="/login" replace />;
+
+        return <Navigate
+            to={"/Login"}
+            replace
+            state={{
+                message: "je moet ingelogd zijn om deze functie te gebruiken",
+
+            
+            }}
+        />;
     }
 
     const hasRole = user.roles.some(role =>
@@ -17,9 +26,14 @@ export default function ProtectedRoute({ allowedRoles }) {
     );
 
     if (!hasRole) {
-        return <Navigate to="/projects" replace
-         />;
-        
+        return <Navigate
+            to={sessionStorage.getItem("lastSection") ?? "/projects"}
+            replace
+            state={{
+                error: "je hebt niet de rechten om deze functie te gebruiken"
+            }}
+        />;
+
     }
 
     return <Outlet />;

@@ -9,19 +9,26 @@ export default function BlogFormPage() {
     const { id } = useParams();
     const [blog, setBlog] = useState(undefined);
     const [error, setError] = useState("");
-    const [busy, setBusy] = useState(false)
+    const [busy, setBusy] = useState(false);
 
 
     useEffect(() => {
 
         async function loadBlog() {
             if (!id) return;
+            setBusy(true);
+
             try {
                 const blog = await getBlog(id);
                 setBlog(blog);
 
             } catch (error) {
-                setError("Blog niet gevonden");
+                if (error.status === 404) {
+                    setError("Blog niet gevonden");
+                } else {
+                    setError(error.message);
+                }
+
             } finally {
                 setBusy(false);
             }
@@ -31,13 +38,14 @@ export default function BlogFormPage() {
 
     async function saveBlog(data) {
         setBusy(true);
+        let outcome = id ? "Aangepast" : "aangemaakt";
         try {
             if (id) {
                 await updateBlog(id, data)
-            } else {
+            } else if (error !== "Blog niet gevonden"){
                 await createBlog(data);
             }
-            navigate("/blogs")
+            navigate("/blogs", { state: { message: "Blog " + outcome } })
         } catch (error) {
             setError(error.message)
         } finally {
@@ -51,17 +59,24 @@ export default function BlogFormPage() {
         <section>
             {error && <p role="alert">{error}</p>}
 
-            <h1>{id ? "Blog wijzigen" : "Nieuw blog"}</h1>
 
-            {id && !blog && !error ? (<p>Blog laden...</p>)
-                : (
-                    <BlogForm
-                        blog={blog}
-                        onSave={saveBlog}
-                        onCancel={() => navigate("/blogs")}
-                        busy={busy}
-                    />)
-            }
+            {id && !blog && error !== "Blog niet gevonden" ?
+                (
+                    <p>Blog laden...</p>
+                )
+                :
+                error !== "Blog niet gevonden" && (
+                    <>
+                        <h1>{id ? "Blog wijzigen" : "Nieuwe Blog"}</h1>
+
+                        <BlogForm
+                            blog={blog}
+                            onSave={saveBlog}
+                            onCancel={() => navigate("/blogs")}
+                            busy={busy}
+                        />
+                    </>
+                )}
 
         </section>
     );

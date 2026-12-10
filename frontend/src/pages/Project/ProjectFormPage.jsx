@@ -16,12 +16,18 @@ export default function ProjectFormPage() {
 
         async function loadProject() {
             if (!id) return;
+            setBusy(true);
             try {
                 const project = await getProject(id);
                 setProject(project);
 
-            } catch (error) {
-                setError("Project niet gevonden");
+            } 
+            catch (error) {
+                if (error.status === 404) {
+                    setError("Project niet gevonden");
+                } else {
+                    setError(error.message);
+                }
             } finally {
                 setBusy(false);
             }
@@ -29,15 +35,20 @@ export default function ProjectFormPage() {
         loadProject();
     }, [id]);
 
-    async function saveProject(projdata) {
+    async function saveProject(data) {
+        if (error === "Project niet gevonden") {
+            return;
+        }
+
         setBusy(true);
+        let outcome = id ? "Aangepast" : "Aangemaakt";
         try {
-            if (id) {
-                await updateProject(id, projdata)
+            if ( id ) {
+                await updateProject(id, data)
             } else {
-                await createProject(projdata);
+                await createProject(data);
             }
-            navigate("/projects")
+            navigate("/projects", { state: { message: "Project " + outcome } })
         } catch (error) {
             setError(error.message)
         } finally {
@@ -51,17 +62,24 @@ export default function ProjectFormPage() {
         <section>
             {error && <p role="alert">{error}</p>}
 
-            <h1>{id ? "Project wijzigen" : "Nieuw project"}</h1>
 
-            {id && !project && !error ? (<p>Project laden...</p>)
-                : (
-                    <ProjectForm
-                        project={project}
-                        onSave={saveProject}
-                        onCancel={() => navigate("/projects")}
-                        busy={busy}
-                    />)
-            }
+            {id && !project && error !== "Project niet gevonden" ?
+                (
+                    <p>Project laden...</p>
+                )
+                :
+                error !== "Project niet gevonden" && (
+                    <>
+                        <h1>{id ? "Project wijzigen" : "Nieuwe Project"}</h1>
+
+                        <ProjectForm
+                            project={project}
+                            onSave={saveProject}
+                            onCancel={() => navigate("/projects")}
+                            busy={busy}
+                        />
+                    </>
+                )}
 
         </section>
     );

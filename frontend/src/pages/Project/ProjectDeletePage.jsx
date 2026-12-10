@@ -6,14 +6,12 @@ import { getProject, deleteProject } from "../../api/projects.js";
 
 export default function ProjectDeletePage() {
     const { id } = useParams();
-    const [project, setProject] = useState(undefined);
     const [error, setError] = useState("");
-    const [busy, setBusy] = useState(false);
     const navigate = useNavigate();
 
 
     useEffect(() => {
-        let cancelled = false;
+
 
         async function loadProject() {
 
@@ -21,10 +19,25 @@ export default function ProjectDeletePage() {
             try {
                 const data = await getProject(id);
 
-                await removeProject(data);
+
+
+                if (window.confirm(`Project "${data.title}" verwijderen?`)) {
+                    await removeProject(data);
+
+
+                } else {
+                    navigate("/projects")
+                }
+
+
 
             } catch (error) {
-                setError("Project niet gevonden");
+
+                if (error.status === 404) {
+                    setError("Project niet gevonden");
+                } else {
+                    setError(error.message);
+                }
             }
 
         };
@@ -33,9 +46,12 @@ export default function ProjectDeletePage() {
 
 
 
-    }, [id]);
+
+
+    }, [id, navigate]);
 
     async function removeProject(project) {
+
 
 
         try {

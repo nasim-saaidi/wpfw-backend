@@ -6,14 +6,11 @@ import { getBlog, deleteBlog } from "../../api/blogs.js";
 
 export default function BlogDeletePage() {
     const { id } = useParams();
-    const [blog, setBlog] = useState(undefined);
     const [error, setError] = useState("");
-    const [busy, setBusy] = useState(false);
     const navigate = useNavigate();
 
 
     useEffect(() => {
-        let cancelled = false;
 
         async function loadBlog() {
 
@@ -21,19 +18,29 @@ export default function BlogDeletePage() {
             try {
                 const data = await getBlog(id);
 
-                await removeBlog(data);
+
+                if (window.confirm(`Blog "${data.title}" verwijderen?`)) {
+                    await removeBlog(data);
+
+                } else {
+                    navigate("/blogs")
+                }
+
+
 
             } catch (error) {
-                setError("Blog niet gevonden");
+                if (error.status === 404) {
+                    setError("Blog niet gevonden");
+                } else {
+                    setError(error.message);
+                }
             }
 
         };
 
         loadBlog();
 
-
-
-    }, [id]);
+    }, [id, navigate]);
 
     async function removeBlog(blog) {
 

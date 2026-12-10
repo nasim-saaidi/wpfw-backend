@@ -15,7 +15,7 @@ export default function RegisterPage() {
     setBusy(true);
     try {
         await register({ email, password});
-        navigate("/login");
+            navigate("/projects", {state: { message: "geregistreerd! " }} )
     } catch (error) {
         setError(error.message);
     } finally {
@@ -30,7 +30,7 @@ export default function RegisterPage() {
       <label htmlFor="register-email">E-mailadres</label>
       <input id="register-email" type="email" required value={email}
         onChange={event => setEmail(event.target.value)} />
-      <label htmlFor="register-password">Wachtwoord (minimaal 8 tekens)</label>
+      <label htmlFor="register-password">Wachtwoord (minimaal 8 tekens, 1 hoofdletter, 1 symbool en een getal)</label>
       <input id="register-password" type="password" minLength="8" maxLength="128" required
         value={password} onChange={event => setPassword(event.target.value)} />
       {error && <p role="alert">{error}</p>}

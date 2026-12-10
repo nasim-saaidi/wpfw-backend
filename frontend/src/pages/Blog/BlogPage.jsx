@@ -8,7 +8,6 @@ export default function BlogPage() {
     const{ blogId} = useParams();
     const [blog, setBlog] = useState(null);
     const [status, setStatus] = useState("loading");
-    const { canEdit } = useAuth();
 
 
     useEffect(() => {
@@ -36,7 +35,7 @@ export default function BlogPage() {
         return <p role="status">Blog laden...</p>
     }
     if(status === "error") {
-        return <p role="alert">Ophalen mislukt</p>;
+        return <p role="alert">Blog ophalen mislukt</p>;
     }
     if(status === "notfound") {
         return <p>Blog niet gevonden.</p>
@@ -48,9 +47,6 @@ export default function BlogPage() {
       <h1 className="mb-6 text-4xl font-black tracking-tight text-white sm:text-5xl">{blog.title}</h1>
       <p className="mb-6 font-black tracking-tight text-white ">{blog.date.replace("T", " ").slice(0, 16)}</p>
       <p className="mb-6 font-black tracking-tight text-white">{blog.content}</p>
-      {/* {canEdit && (
-              <p className="mb-10 text-lg text-slate-300">internalnotes <span className="font-semibold text-white">{blog.internalnotes}</span></p>
-      )} */}
       <Link to="/blogs" className="inline-flex rounded-lg border border-green-400/60 px-5 py-3 font-semibold text-green-300 transition hover:bg-green-400 hover:text-slate-950">
         ← Terug naar bloggen
       </Link>

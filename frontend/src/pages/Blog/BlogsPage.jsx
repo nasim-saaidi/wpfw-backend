@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import BlogCard from "../../components/Blog/BlogCard.jsx";
 import { useAuth } from "../../auth/AuthContext.jsx";
-import { getBlogs, createBlog, updateBlog, deleteBlog } from "../../api/blogs.js";
+import { getBlogs} from "../../api/blogs.js";
 import { useNavigate } from "react-router";
 import { useLocation } from "react-router";
 
@@ -10,15 +10,16 @@ export default function BlogsPage() {
     const { canEdit } = useAuth();
     const [blogs, setBlogs] = useState([]);
     const [status, setStatus] = useState("loading");
-    const [error, setError] = useState("");
-    const [message, setMessage] = useState("");
-    const [editing, setEditing] = useState(undefined);
+    
     const [busy, setBusy] = useState(false);
     const navigate = useNavigate();
     const location = useLocation();
-    const [outermessage, setouterMessage] = useState(location.state?.message ?? "");
-    
-    
+    const [error, setError] = useState(
+    location.state?.error ?? ""
+);
+    const [outermessage] = useState(location.state?.message ?? "");
+
+
 
 
     async function loadBlogs(signal) {
@@ -50,27 +51,7 @@ export default function BlogsPage() {
     }, []);
 
 
-    async function saveBlog(blog) {
-        setBusy(true);
-        setError("");
-        setMessage("");
-        try {
-            if (editing) {
-                await updateBlog(editing.id, blog);
-            } else {
-                console.log("createblog is aangroepen")
-                await createBlog(blog);
-            }
 
-            setEditing(undefined);
-            await loadBlogs();
-            setMessage("Blog opgeslagen");
-        } catch (error) {
-            setError(error.message);
-        } finally {
-            setBusy(false);
-        }
-    }
 
 
 
@@ -80,8 +61,8 @@ export default function BlogsPage() {
             <h1 className="mb-4 text-4xl font-black tracking-tight text-white sm:text-5xl">Hier zie je al mijn bloggen die ik gemaakt heb</h1>
             <p className="text-lg leading-relaxed text-slate-400">Kies een blog en bekijk de details.</p>
         </div>
-        
-{outermessage && <p role="status">{outermessage}</p>}
+
+        {outermessage && <p role="status">{outermessage}</p>}
 
         {error && <p role="alert">{error}</p>}
         {
@@ -102,7 +83,6 @@ export default function BlogsPage() {
 
         {status === "loading" && <p role="status">Bloggen laden…</p>}
         {status === "error" && <p>De lijst is niet beschikbaar.</p>}
-        
         {status === "empty" && <p>Er zijn nog geen bloggen.</p>}
 
         {
@@ -116,7 +96,7 @@ export default function BlogsPage() {
                                     <button
                                         className="btn-secondary"
 
-                                        
+
                                         onClick={() => navigate(`/blogs/${blog.id}/edit`)}
                                         disabled={busy}
                                     >
@@ -124,16 +104,12 @@ export default function BlogsPage() {
                                     </button>
                                     <button
                                         className="btn-secondary"
-                                        onClick={ () => {
-                                            if (window.confirm(`Blog "${blog.title}" verwijderen?`)) {
+                                        onClick={() => {
                                             navigate(`/blogs/${blog.id}/delete`);
-                                            } else {
-                                               navigate("/blogs")
-                                            }
-                                            }
+                                        }
                                         }
                                         disabled={busy}
-                                        
+
                                     >
                                         Verwijderen
                                     </button>
