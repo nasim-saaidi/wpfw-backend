@@ -3,7 +3,7 @@ WPFW OPDRACHT 3
 Nasim Saaïdi, 25010743
 
 github link:
-https://github.com/nasim-saaidi/wpfw-backend
+https://github.com/nasim-saaidi/wpfw-backend-frontend
 
 
 
@@ -60,7 +60,7 @@ sql server configureren/db aanmaken:
 
 vul  dit in de terminal
 
-cd wpfw-backend
+cd wpfw-backend-frontend
 dotnet restore
 dotnet tool install --global dotnet-ef --version 11.0.0
 
