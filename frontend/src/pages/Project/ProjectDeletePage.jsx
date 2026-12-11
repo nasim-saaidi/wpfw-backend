@@ -1,5 +1,5 @@
 import { useNavigate, useParams } from "react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { getProject, deleteProject } from "../../api/projects.js";
 
 
@@ -8,13 +8,14 @@ export default function ProjectDeletePage() {
     const { id } = useParams();
     const [error, setError] = useState("");
     const navigate = useNavigate();
-
+    const hasRun = useRef(false);
 
     useEffect(() => {
 
 
         async function loadProject() {
-
+            if (hasRun.current) return;
+            hasRun.current = true;
 
             try {
                 const data = await getProject(id);

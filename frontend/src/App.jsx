@@ -2,6 +2,7 @@ import { Link, Route, Routes, useLocation  } from "react-router";
 import { AuthProvider, useAuth } from "./auth/AuthContext.jsx";
 import { useEffect } from "react";
 
+import HomePage from "./pages/HomePage.jsx";
 import LoginPage from "./pages/LoginPage.jsx";
 import RegisterPage from "./pages/RegisterPage.jsx";
 import ProjectsPage from "./pages/Project/ProjectsPage.jsx";
@@ -18,49 +19,31 @@ import BlogDeletePage from "./pages/Blog/BlogDeletePage.jsx";
 function Layout() {
   const { user, authStatus, logout } = useAuth();
   const location = useLocation();
+  const navLink = "rounded-full border border-white/15 px-5 py-2 text-sm font-medium text-slate-200 transition hover:border-green-400 hover:text-green-300";
 
   useEffect(() => {
   if (location.pathname.startsWith("/blogs")) sessionStorage.setItem("lastSection", "/blogs");
   if (location.pathname.startsWith("/projects")) sessionStorage.setItem("lastSection", "/projects");
   }, [location.pathname]);
 
+
   return (
     <div className="flex min-h-screen flex-col">
       <header className="border-b border-white/10 bg-slate-950/40">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-6">
 
-          {location.pathname.startsWith("/projects") ?
-            (
-              <>
-                <Link to="/projects" className="text-2xl font-black tracking-tight text-white">
-                  Portfolio<span className="text-green-400">projects</span>
+
+                <Link to="/" className="text-2xl font-black tracking-tight text-white">
+                  Portfolio<span className="text-green-400">Home</span>
                 </Link>
 
-                <Link to="/blogs" className="text-2xl font-black tracking-tight text-white">
-                  Portfolio <span className="text-green-400">Blogs</span>
-                </Link>
-              </>
-            ) : (
-          <>
-            <Link to="/blogs" className="text-2xl font-black tracking-tight text-white">
-              Portfolio <span className="text-green-400">Blogs</span>
-            </Link>
-
-            <Link to="/projects" className="text-2xl font-black tracking-tight text-white">
-              Portfolio<span className="text-green-400">projects</span>
-            </Link>
-          </>
-          )
-          
-          }
 
           
 
           
           <nav aria-label="Hoofdnavigatie" className="flex flex-wrap items-center gap-3">
-            <Link to="/projects" className="rounded-full border border-white/15 px-5 py-2 text-sm font-medium text-slate-200 transition hover:border-green-400 hover:text-green-300">
-              Alle projecten
-            </Link>
+            <Link to="/projects" className={navLink}>Projecten</Link>
+            <Link to="/blogs" className={navLink}>Blogs</Link>
             {authStatus === "ready" && (user ? <>
               <span className="break-all text-sm text-slate-300">{user.name} · {user.roles.join(", ")}</span>
               <button className="btn-secondary" onClick={logout}>Uitloggen</button>
@@ -74,7 +57,7 @@ function Layout() {
 
       <main className="mx-auto w-full max-w-6xl flex-1 px-6 py-14">
         <Routes>
-          <Route path="/" element={<ProjectsPage />} />
+          <Route path="/" element={<HomePage />} />
           <Route path="/projects" element={<ProjectsPage />} />
           <Route path="/projects/:projectId" element={<ProjectPage />} />
           <Route path="/blogs" element={<BlogsPage />} />

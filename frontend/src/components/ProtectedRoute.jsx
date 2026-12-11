@@ -14,7 +14,7 @@ export default function ProtectedRoute({ allowedRoles }) {
             to={"/Login"}
             replace
             state={{
-                message: "je moet ingelogd zijn om deze functie te gebruiken",
+                message: "je hebt niet de rechten om deze functie te gebruiken",
 
             
             }}

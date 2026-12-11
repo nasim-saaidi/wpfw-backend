@@ -8,6 +8,7 @@ export default function BlogDeletePage() {
     const { id } = useParams();
     const [error, setError] = useState("");
     const navigate = useNavigate();
+    const hasRun = useRef(false);
 
 
     useEffect(() => {
@@ -16,6 +17,7 @@ export default function BlogDeletePage() {
 
 
             try {
+                hasRun.current = true;
                 const data = await getBlog(id);
 
 

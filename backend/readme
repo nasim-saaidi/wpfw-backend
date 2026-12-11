@@ -238,7 +238,7 @@ en testen zelf op te zetten
 voer deze commando's uit om de frontend en backend op te starten:
 
 
-cd backend
+cd backend/backend_portfolio
 dotnet restore
 dotnet run
 
@@ -281,5 +281,16 @@ dist/assets/index-CD2VCOlR.css   19.70 kB │ gzip:  4.52 kB
 dist/assets/index-jw4sPg3l.js   281.40 kB │ gzip: 86.69 kB
 
 ✓ built in 163ms
+
+relevante cookie-csrf instelling voor latere deployments:
+
+-HttpOly: dit zorgt ervoor dat javascript geen cookies kan lezen, dit zorgt ervoor dat er met scripts(vaak javascript) geen cookie kan stelen
+-Secure: Dit zorgt ervoor dat cookies alleen over https verstuurd kunnen worden, waar de informatie ge-encrypt is
+-SameSite: dit zorgt ervoor dat de browser geen cookies meestuurt bij verzoeken die van een andere site komen
+-expiretimespan: dit bepaalt de tijd dat de login geldig blijft, dit zorgt ervoor dat, als een cookie gestolen is, dat de tijd dat hij gebruikt kan worden beperkt is
+
+deze instellingen zijn al toegepast bij mijn project
+
+
 
 

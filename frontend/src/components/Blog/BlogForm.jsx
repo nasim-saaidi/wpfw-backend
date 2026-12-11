@@ -66,12 +66,11 @@ export default function BlogForm({ blog, onSave, onCancel, busy }) {
             disabled={busy}
         />
 
-        <label htmlFor="internalnotes">Interne notities *</label>
+        <label htmlFor="internalnotes">Interne notities</label>
         <input
             id="internalnotes"
             value={internalnotes}
             onChange={e => setinternalnotes(e.target.value)}
-            required
             disabled={busy}
         />
 
